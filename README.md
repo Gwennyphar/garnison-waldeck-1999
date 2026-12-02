@@ -1,4 +1,4 @@
-# Garnison Waldeck · Herbst 1999
+# GSSD Garnison Waldeck der 1150. Raketenbrigade in Bischofswerda · Herbst 1999
 
 Ein atmosphärisches 3D-Lost-Place- und Stealth-Browsergame in der verlassenen Kasernenanlage **Waldeck** im Herbst 1999 – sieben Jahre nach dem Abzug der Raketenbrigade und zwei Jahre vor dem endgültigen Abriss. Komplett umgesetzt als eigenständige Single-File-Webanwendung (`index.html`) mit echten Luftbilddaten (`© GeoSN, dl-de/by-2-0`).
 
