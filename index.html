@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garnison Waldeck – Das Spiel</title>
+<title>GSSD-Garnison Waldeck · Herbst 1999</title>
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root{--papier:#efe6cf;--tinte:#2b2418;--braun:#5a4630;--rot:#9b2a22}
@@ -82,7 +82,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;color:#eee;font:1
 
 <div class="panel" id="start">
   <div class="karte">
-    <h1>Garnison Waldeck · Herbst 1999</h1>
+    <h1>GSSD-Garnison Waldeck der 1150. Raketenbrigade in Bischofswerda · Herbst 1999</h1>
     <p>Sieben Jahre nach dem Abzug der Raketenbrigade steht die Garnison am Waldeck leer. Die Fenster sind blind, die Tore verschlossen. Der Wachschutz dreht abends seine Runden, und die ersten Abrissarbeiter räumen bereits Schutt. In zwei Jahren wird hier nichts mehr stehen.</p>
     <p>An der Westseite hängt ein Mauerfeld schief – mit einer Brechstange (liegt irgendwo draußen im Gras) hebelst du es um (<kbd>E</kbd>), und du hast dein Loch in der Mauer. Fotografiere die Garnison so, wie sie auf den alten Bildern aussah, und such in Kellern, auf Dachböden und unter Dielen nach Abzeichen und Fundstücken. Lass dich nicht erwischen. Was du gefunden hast, ist erst sicher, wenn du es zurück zum Mauerloch bringst.</p>
     <table>
@@ -6281,8 +6281,8 @@ function schleife(t) {
 
 // Aktive Zeit: Startbildschirm, Karte und Ausrüstung der Mission
 if (AKTIV) {
-  document.title = "Garnison Waldeck 1988 – 1150. Raketenbrigade";
-  $("start").querySelector("h1").textContent = "Garnison Waldeck · Herbst 1988 · 1150. Raketenbrigade";
+  document.title = "GSSD-Garnison Waldeck · Herbst 1988";
+  $("start").querySelector("h1").textContent = "GSSD-Garnison Waldeck der 1150. Raketenbrigade in Bischofswerda · Herbst 1988";
   const ps = $("start").querySelectorAll(".karte > p");
   ps[0].textContent = "Die Garnison am Waldeck ist voll belegt. Hinter der Mauer stehen die Raketenträger 9P120 des Systems 9K76 Temp-S auf MAZ-543, Posten sitzen auf den Türmen und in den Wachbunkern, Streifen gehen die Mauer ab, und vor den Toren steht die Wache.";
   ps[1].innerHTML = "Du gehörst zu einer westlichen Militärverbindungsmission. Euer Wagen steht am Feldweg vor der Westmauer. Fotografiere die Technik – durch Spalten zwischen den Mauerplatten oder aus der Deckung vom Wald und von der Straße aus – und bring den Film zurück zum Wagen. Wirst du erwischt, ist der Film weg. Im Wagen liegen Tarnnetz (<kbd>N</kbd>), Drahtschere und Brecheisen.<br>Der Stacheldrahtzaun vor der Mauer ist dicht – schneid dir zuerst ein Feld auf (<kbd>E</kbd>). Hinein geht es über das unbewachte Hintertor am Sprengkopflager (klettern), durch Haupttor oder Parktor, wenn gerade ein Fahrzeug durchfährt, oder durch den Graben, der unter der Mauer zum Wachbunker führt. Die Türen der Gebäude sind abgeschlossen; aufbrechen ist laut.";
