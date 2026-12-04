@@ -13,6 +13,7 @@ Die Sowjetarmee ist seit 1994 abgezogen, die Garnison steht leer und wird Stück
 - Fotografiere die Stellen, an denen früher historische Fotos entstanden sind. Im Album siehst du dein Foto neben dem alten.
 - Suche versteckte Fundstücke: Abzeichen, Knöpfe, eine Truhe auf dem Dachboden, lose Dielen …
 - Bring alles zurück zum Mauerloch, dann ist es gesichert und landet zu Hause in deiner Vitrine im Bahnwärterhaus.
+- Lass dich nicht erwischen: Wer gefasst wird, ist seinen Film los. Steine lenken Wachschutz und Arbeiter ab, mit einer Brechstange kannst du dich losreißen und weglaufen. Niemand wird verletzt.
 - Der Abriss läuft während des Arbeitstags weiter. Was du nicht rechtzeitig fotografierst oder findest, ist für immer verschüttet.
 - Manche Motive gibt es nur in einem bestimmten Abrisszustand, eines ist gut versteckt.
 - Wenn die Abrissfirma abzieht, geh nach Hause. Dort endet das Spiel mit einem Abspann, und das Gelände wächst langsam zu, wie heute.
@@ -33,7 +34,7 @@ Die Garnison im Dienstbetrieb: Posten auf den Wachtürmen, Fahrzeuge im Technikp
 | Leertaste | springen |
 | C | ducken |
 | L | hinlegen |
-| E | benutzen, aufheben, Tür öffnen |
+| E | benutzen, aufheben, Tür öffnen, mit der Brechstange losreißen |
 | Q / rechte Maustaste | Kamera |
 | linke Maustaste | Foto machen |
 | F | Taschenlampe |

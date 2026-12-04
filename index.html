@@ -4531,15 +4531,6 @@ function suchAktion() {
   for (const a of AKTIONEN) if (!a.erledigt) pruefe(a.pos.clone().setY(a.pos.y + 0.3), {typ: "aktion", a});
   for (const f of FUNDE) if (!f.genommen && !f.versteckt) pruefe(f.pos, {typ: "fund", f});
   if (filmrolle.visible) pruefe(filmrolle.position, {typ: "film"});
-  // Mit der Brechstange kann man sich auch gegen den Wachschutz wehren
-  if (hatBrechstange) for (const w of WACHEN) if (w.typ === "wache" && w.zustand !== "betaeubt" && w.zustand !== "gefesselt") pruefe(w.g.position.clone().setY(1.1), {typ: "arbeiter", w});
-  for (const w of WACHEN) if ((w.typ === "arbeiter" || w.zustand === "betaeubt") && w.zustand !== "gefesselt") pruefe(w.g.position.clone().setY(w.zustand === "betaeubt" ? 0.4 : 1.1), {typ: "arbeiter", w});
-  // Bewusstlose: wer neben dem liegenden Körper steht, kann fesseln (ohne genau zielen zu müssen)
-  for (const w of WACHEN) {
-    if (w.zustand !== "betaeubt") continue;
-    const k = w.g.localToWorld(new THREE.Vector3(0, 0.2, -0.9));
-    if (Math.hypot(k.x - spieler.x, k.z - spieler.z) < 2.6 && Math.abs(spieler.fuss - k.y) < 2) { naechsteAktion = {typ: "arbeiter", w}; break; }
-  }
   if (!hatBrechstange && !AKTIV) pruefe(brechstange.position.clone().setY(0.1), {typ: "brechstange"});
   if (!hatTarnnetz) for (const n of TARNNETZE) pruefe(n.position.clone().setY(0.25), {typ: "tarnnetz", n});
   for (const f of FAESSER) if (!f.kipp && Math.abs(f.v) < 0.3) pruefe(new THREE.Vector3(f.x, f.liegt ? 0.3 : 0.6, f.z), {typ: "fass", f});
@@ -4559,7 +4550,7 @@ function suchAktion() {
   if (!naechsteAktion && spieler.fuss < 1) {
     const z = naechsterZaunPunkt();
     if (z && AKTIV && z.feld.gespannt && !z.feld.geschnitten) pruefe(new THREE.Vector3(z.x, 0.9, z.z), {typ: "schneiden", feld: z.feld});
-    else if (z && !z.feld.geschnitten && z.feld.g1 > z.feld.g0 && (rucksack.draht || 0) < 3) pruefe(new THREE.Vector3(z.x, 0.9, z.z), {typ: "draht", feld: z.feld});
+    else if (z && !z.feld.geschnitten && z.feld.g1 > z.feld.g0 ) pruefe(new THREE.Vector3(z.x, 0.9, z.z), {typ: "draht", feld: z.feld});
   }
   if (!naechsteAktion) for (const f of FENSTER) {
     if (f.vernagelt) continue;
@@ -4575,8 +4566,8 @@ function interagiere() {
   if (spaehen) { spaehen = null; return; }
   if (TAUCHER && fahrerE()) return;
 
-  // Festgehalten: mit der Brechstange losschlagen und entkommen
-  if (fang && hatBrechstange) { const w = fang.w; fang = null; ueberwaeltige(w); $("warnung").style.opacity = 0; $("alarm").style.opacity = 0; return; }
+  // Festgehalten: mit der Brechstange wegstoßen und weglaufen
+  if (fang && hatBrechstange) { const w = fang.w; fang = null; wegstossen(w); $("warnung").style.opacity = 0; return; }
   if (!naechsteAktion) return;
   if (naechsteAktion.typ === "stellen") { stelle(naechsteAktion.e); return; }
   if (naechsteAktion.typ === "tuer") { benutzeTuer(naechsteAktion.t); return; }
@@ -4586,8 +4577,8 @@ function interagiere() {
   if (naechsteAktion.typ === "fass") { stoesseFass(naechsteAktion.f); return; }
   if (naechsteAktion.typ === "kippen") { stoesseMauer(naechsteAktion.k); return; }
   if (naechsteAktion.typ === "tarnnetz") { hatTarnnetz = true; naechsteAktion.n.visible = false; setzeTarnung(true); return; }
-  if (naechsteAktion.typ === "brechstange") { hatBrechstange = true; brechstange.visible = false; melde("Eine verrostete Brechstange – damit lässt sich ein schiefes Mauerfeld aushebeln."); zeigeStatus(); return; }
-  if (naechsteAktion.typ === "draht") { entferneDraht(naechsteAktion.feld); hinterlasseSpur((naechsteAktion.feld.ax + naechsteAktion.feld.bx) / 2, (naechsteAktion.feld.az + naechsteAktion.feld.bz) / 2, "ein Loch im Stacheldraht"); rucksack.draht = (rucksack.draht || 0) + 1; macheGeraeusch(3); melde("Ein Stück Stacheldraht abgerissen und eingesteckt (" + rucksack.draht + ")."); zeigeStatus(); return; }
+  if (naechsteAktion.typ === "brechstange") { hatBrechstange = true; brechstange.visible = false; melde("Eine verrostete Brechstange – damit lässt sich ein schiefes Mauerfeld aushebeln. Und packt dich jemand, kannst du ihn damit wegstoßen (E) und weglaufen."); zeigeStatus(); return; }
+  if (naechsteAktion.typ === "draht") { entferneDraht(naechsteAktion.feld); hinterlasseSpur((naechsteAktion.feld.ax + naechsteAktion.feld.bx) / 2, (naechsteAktion.feld.az + naechsteAktion.feld.bz) / 2, "ein Loch im Stacheldraht"); macheGeraeusch(3); melde("Stacheldraht abgerissen – hier ist jetzt eine Lücke im Zaun."); zeigeStatus(); return; }
   if (naechsteAktion.typ === "arbeiter") { const w = naechsteAktion.w; if (w.zustand === "betaeubt") fessle(w); else ueberwaeltige(w); return; }
   if (naechsteAktion.typ === "film") { Object.assign(rucksack.fotos, beschlagnahmteFotos); beschlagnahmteFotos = {}; filmrolle.visible = false; melde("Deine Filmrolle ist wieder da!"); zeigeStatus(); return; }
   if (naechsteAktion.typ === "fenster") { const f = naechsteAktion.f; if (f.glas.length) zerschlage(f); else steigeDurch(f); return; }
@@ -4701,6 +4692,15 @@ function vonHinten(w) {
   const g = w.g, dx = spieler.x - g.position.x, dz = spieler.z - g.position.z, d = Math.hypot(dx, dz) || 1;
   return (dx * Math.sin(g.rotation.y) + dz * Math.cos(g.rotation.y)) / d < -0.3;
 }
+// Mit der Brechstange wegstoßen: er taumelt zurück, bleibt aber bei Bewusstsein und ruft den Wachschutz – jetzt schnell weg
+function wegstossen(w) {
+  const dx = w.g.position.x - spieler.x, dz = w.g.position.z - spieler.z, d = Math.hypot(dx, dz) || 1;
+  w.g.position.x += dx / d * 1.3; w.g.position.z += dz / d * 1.3;
+  w.taumel = 2.5; w.zustand = "suchen"; w.verdacht = 1; w.gesehen = {x: spieler.x, z: spieler.z};
+  for (const o of WACHEN) if (o.typ === "wache" && o !== w) { o.zustand = "suchen"; o.gesehen = {x: spieler.x, z: spieler.z}; }
+  alarmZeit = 45; klack(); pfeife(); macheGeraeusch(12);
+  melde((w.typ === "wache" ? "Du stößt den Wachmann" : "Du stößt den Arbeiter") + " mit der Brechstange weg – er taumelt zurück und ruft nach dem Wachschutz. Lauf!");
+}
 function ueberwaeltige(w) {
 
   // Mit der Brechstange klappt es aus jeder Richtung; von vorn ist er aber schnell wieder auf den Beinen und es gibt ein Gerangel
@@ -4762,11 +4762,6 @@ function bewegeSteine(dt) {
       if (zufall() < 0.4) melde(w.typ === "wache" ? "„Lass das!“ – er weicht aus." : "„He! Spinnst du?!“ – er duckt sich weg.");
     }
     const getroffen = WACHEN.find(w => w.zustand !== "gefesselt" && w.zustand !== "betaeubt" && !(w.ausweichen > 0) && p.y < 1.9 && Math.hypot(p.x - w.g.position.x, p.z - w.g.position.z) < 0.4);
-    if (getroffen && nichtVonVorn(getroffen) && getroffen.verdacht < 0.5) {
-      getroffen.zustand = "betaeubt"; getroffen.zeit = 60; getroffen.verdacht = 0; legeFigurHin(getroffen.g);
-      klack(); macheGeraeusch(8, getroffen.g.position.x, getroffen.g.position.z); melde(getroffen.typ === "wache" ? "Getroffen! Der Wachmann geht benommen zu Boden – jetzt fesseln." : "Getroffen! Der Arbeiter geht benommen zu Boden – jetzt fesseln.");
-      steine.splice(i, 1); continue;
-    }
     if (getroffen) {
       getroffen.zustand = "suchen"; getroffen.gesehen = {x: spieler.x, z: spieler.z}; getroffen.verdacht = Math.max(getroffen.verdacht, 0.7);
       getroffen.g.rotation.y = Math.atan2(spieler.x - getroffen.g.position.x, spieler.z - getroffen.g.position.z);
@@ -5015,7 +5010,6 @@ function entferneDraht(z) {
 // Zaunfeld durchschneiden: Drahtstücke und Stacheln verschwinden, die Enden hängen an den Säulen herab
 function schneideZaun(z) {
   hinterlasseSpur((z.ax + z.bx) / 2, (z.az + z.bz) / 2, "einen zerschnittenen Zaun");
-  if ((rucksack.draht || 0) < 3) { rucksack.draht = (rucksack.draht || 0) + 1; zeigeStatus(); }
   const pos = zaunDraht.geometry.attributes.position;
   for (let i = z.g0 * 24; i < z.g1 * 24; i++) pos.setXYZ(i, z.tx, -50, z.tz);
   pos.needsUpdate = true;
@@ -5452,6 +5446,8 @@ function aktualisiereWachen(dt) {
       if (w.zustand === "betaeubt") { w.zeit -= dt; if (w.zeit <= 0) wachtAuf(w); }
       continue;
     }
+    // Weggestoßen: kurz benommen auf den Beinen, kann dich nicht gleich wieder packen
+    if (w.taumel > 0) { w.taumel -= dt; g.rotation.z = Math.sin(w.taumel * 9) * 0.12 * Math.min(1, w.taumel); if (w.taumel <= 0) g.rotation.z = 0; continue; }
     if (w.typ === "wache") for (const o of WACHEN) {
       if (o.zustand !== "gefesselt" || Math.hypot(o.g.position.x - g.position.x, o.g.position.z - g.position.z) > 9) continue;
       if (!frei(g.position.x, 1.7, g.position.z, o.g.position.x, 0.8, o.g.position.z)) continue;
@@ -7008,7 +7004,7 @@ if (TEST && param.has("fesselnah")) { const w = WACHEN[2]; w.zustand = "betaeubt
 if (TEST && param.has("jagd")) { const w = WACHEN[2]; w.pause = 0; w.g.rotation.y = 0; spieler.x = w.g.position.x; spieler.z = w.g.position.z + 5; spieler.yaw = Math.PI; const renn = param.get("jagd") === "renn"; const spur = []; for (let i = 0; i < 300 && !fang; i++) { if (renn) { tasten.KeyW = true; tasten.ShiftLeft = true; spieler.yaw = Math.PI; } schritt(0.016); if (i % 30 === 0) spur.push(Math.hypot(w.g.position.x - spieler.x, w.g.position.z - spieler.z).toFixed(1) + "/" + w.verdacht.toFixed(2)); } setTimeout(() => document.title = "JAGD " + (renn ? "rennend" : "stehend") + " gefangen " + !!fang + " Abstand/Verdacht " + spur.join(" "), 50); }
 if (TEST && param.has("bunkeraussen")) { const n = +param.get("bunkeraussen"), b = WACHBUNKER[n], q = bunkerLage(n).q, d = Math.hypot(b.x - q.x, b.z - q.z), ux = (b.x - q.x) / d, uz = (b.z - q.z) / d, ab = +(param.get("ab") || 6); spieler.x = b.x + ux * ab + uz * 2.5; spieler.z = b.z + uz * ab - ux * 2.5; spieler.fuss = +(param.get("hoch") || 0.4); spieler.yaw = Math.atan2(spieler.x - b.x, spieler.z - b.z); spieler.pitch = -0.15; }
 if (TEST && param.has("bunkerinnen")) { const n = +param.get("bunkerinnen"), b = WACHBUNKER[n], q = bunkerLage(n).q, d = Math.hypot(b.x - q.x, b.z - q.z), ux = (b.x - q.x) / d, uz = (b.z - q.z) / d; spieler.x = b.x - ux * 0.6; spieler.z = b.z - uz * 0.6; spieler.fuss = -1.4; spieler.yaw = Math.atan2(-ux, -uz) + (+(param.get("dreh") || 0)) * Math.PI / 180; spieler.pitch = 0.1; }
-if (TEST && param.has("wehren")) { const w = WACHEN[0]; hatBrechstange = true; fang = {w, zeit: 1.4}; interagiere(); setTimeout(() => document.title = "WEHREN fang " + !!fang + " wache " + w.zustand, 50); }
+if (TEST && param.has("wehren")) { const w = WACHEN[0]; hatBrechstange = true; fang = {w, zeit: 1.4}; interagiere(); const a = ["fang " + !!fang + " wache " + w.zustand + " taumel " + w.taumel]; aktualisiereWachen(0.5); a.push("nach 0,5 s fang " + !!fang + " taumel " + w.taumel.toFixed(1)); setTimeout(() => document.title = "WEHREN " + a.join(" | ") + " | " + $("meldung").textContent, 50); }
 if (TEST && param.has("tarntest")) { const n = TARNNETZE[0]; spieler.x = n.position.x + 1; spieler.z = n.position.z; spieler.yaw = Math.PI / 2; spieler.pitch = -0.5; camera.position.set(spieler.x, 1.65, spieler.z); camera.rotation.set(spieler.pitch, spieler.yaw, 0, "YXZ"); suchAktion(); const h = $("hinweis").textContent; interagiere(); spieler.laeuft = false; const f1 = tarnFaktor(); spieler.laeuft = true; spieler.hocke = 1; const f2 = tarnFaktor(); spieler.hocke = 0; spieler.rennt = true; const f3 = tarnFaktor(); spieler.rennt = false; if (param.get("tarntest") === "aus") setzeTarnung(false); setTimeout(() => document.title = "TARN " + h + " | getarnt " + getarnt + " still " + f1 + " geduckt " + f2 + " rennen " + f3 + " | " + $("status").textContent, 50); }
 if (TEST && param.has("suchtest")) { const w = WACHEN[1]; spieler.x = 0; spieler.z = 400; w.zustand = "suchen"; w.gesehen = {x: w.g.position.x + 8, z: w.g.position.z + 3}; const spur = []; let letzter = ""; for (let i = 0; i < 1500; i++) { aktualisiereWachen(0.033); laufzeit += 0.033; if (w.zustand !== letzter) { spur.push(w.zustand + "@" + i); letzter = w.zustand; } } const a = WACHEN[2]; a.verdacht = 1; a.gemeldet = false; spieler.x = a.g.position.x + 3; spieler.z = a.g.position.z; aktualisiereWachen(0.033); setTimeout(() => document.title = "SUCH " + spur.join(" ") + " | Arbeiter ruft: " + WACHEN.filter(o => o.typ === "wache").map(o => o.zustand).join(","), 50); }
 if (TEST && param.has("ausweichtest")) { const lauf = (werfen) => { const w = WACHEN[2]; w.g.position.set(w.punkt.x, 0, w.punkt.z); w.g.rotation.y = 0; w.verdacht = 1.2; w.zustand = "suchen"; w.ausweichen = 0; spieler.x = w.g.position.x; spieler.z = w.g.position.z + 8; spieler.fuss = 0; let ausgewichen = 0; for (let i = 0; i < 120; i++) { if (werfen && i % 20 === 0) { spieler.yaw = Math.atan2(spieler.x - w.g.position.x, spieler.z - w.g.position.z); spieler.pitch = 0.1; camera.position.set(spieler.x, 1.65, spieler.z); camera.rotation.set(spieler.pitch, spieler.yaw, 0, "YXZ"); wurfPause = 0; wirf(); } aktualisiereWachen(0.025); bewegeSteine(0.025); laufzeit += 0.025; if (w.ausweichen > 0) ausgewichen++; } return Math.hypot(w.g.position.x - spieler.x, w.g.position.z - spieler.z).toFixed(1) + " m (ausweichend " + ausgewichen + " Bilder, " + w.zustand + ")"; }; const ohne = lauf(false), mit = lauf(true); setTimeout(() => document.title = "AUSWEICHEN ohne Steine " + ohne + " | mit Steinen " + mit, 50); }
