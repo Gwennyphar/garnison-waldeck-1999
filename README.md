@@ -1,24 +1,58 @@
-# GSSD Garnison Waldeck der 1150. Raketenbrigade in Bischofswerda · Herbst 1999
+# Garnison Waldeck
 
-Ein atmosphärisches 3D-Lost-Place- und Stealth-Browsergame in der verlassenen Kasernenanlage **Waldeck** im Herbst 1999 – sieben Jahre nach dem Abzug der Raketenbrigade und zwei Jahre vor dem endgültigen Abriss. Komplett umgesetzt als eigenständige Single-File-Webanwendung (`index.html`) mit echten Luftbilddaten (`© GeoSN, dl-de/by-2-0`).
+Ein Browserspiel über die ehemalige GSSD-Garnison „Waldeck“ in Bischofswerda (Sachsen), Standort der sowjetischen 1150. Raketenbrigade. Das Gelände ist nach Luftbildern von 1995 und 2000–2004 und alten Fotos nachgebaut.
 
-## Zwei Spielmodi
-- **Als Eindringling (Urbex & Spurensuche):** Hebele an der Westseite mit der Brechstange ein schiefes Mauerfeld um, schleiche nachts durch die verlassenen Gebäude, fotografiere historische Ansichten exakt nach alten Vorlagen und suche in Kellern, auf Dachböden und unter losen Dielen nach zurückgelassenen Abzeichen und Fundstücken. Deine Beute ist erst sicher, wenn du sie unentdeckt zurück zum Mauerloch bringst.
-- **Als Wachdienst:** Starte im Wachgebäude am Haupttor, reagiere auf Funkmeldungen über eingestiegene Eindringlinge, suche das Gelände mit der Taschenlampe ab und stelle sie, bevor sie wieder verschwinden.
+Das Spiel läuft direkt im Browser, ohne Installation. Jede Fassung ist eine einzige HTML-Datei.
 
-## Spielmechaniken & Features
-- **Stealth & Ablenkung:** Nutze ein altes Tarnnetz (`N`), wirf Steine (`G`) zur Ablenkung, beobachte Wachrunden durchs Fernglas (`B`), überwältige Abrissarbeiter von hinten (`E`) und achte auf Geräusche sowie deine Taschenlampe (`F`).
-- **Foto-Abgleich & Album:** Finde die genauen Kameraperspektiven auf dem Gelände und vergleiche deine Aufnahmen von 1999 direkt im Fotoalbum (`Tab`) mit den historischen Vorlagen.
-- **Übersichtskarte:** Behalte deine Position, Fotostellen und den sicheren Rückweg zum Mauerloch auf der Karte (`M`) im Blick.
-- **Sofort spielbar:** Läuft ohne Installation oder Download direkt im Browser über GitHub Pages.
+## Die Fassungen
+
+### Herbst 1999 – Lost Place (`spiel/index.html`)
+
+Die Sowjetarmee ist seit 1994 abgezogen, die Garnison steht leer und wird Stück für Stück abgerissen. Du schleichst dich durch ein Loch in der Mauer hinein, am Wachschutz und den Bauarbeitern vorbei.
+
+- Fotografiere die Stellen, an denen früher historische Fotos entstanden sind. Im Album siehst du dein Foto neben dem alten.
+- Suche versteckte Fundstücke: Abzeichen, Knöpfe, eine Truhe auf dem Dachboden, lose Dielen …
+- Bring alles zurück zum Mauerloch, dann ist es gesichert und landet zu Hause in deiner Vitrine im Bahnwärterhaus.
+- Der Abriss läuft während des Arbeitstags weiter. Was du nicht rechtzeitig fotografierst oder findest, ist für immer verschüttet.
+- Manche Motive gibt es nur in einem bestimmten Abrisszustand, eines ist gut versteckt.
+- Wenn die Abrissfirma abzieht, geh nach Hause. Dort endet das Spiel mit einem Abspann, und das Gelände wächst langsam zu, wie heute.
+
+Dazu kommen Tag und Nacht, Wetter mit Regen, Nebel und Schnee, morsche Dielen, ein Tunnel unter dem Mannschaftshaus, der Lagerbunker FB-75 im Wald und vieles mehr.
+
+### Herbst 1988 – aktive Garnison (`spiel_1150/index.html`)
+
+Die Garnison im Dienstbetrieb: Posten auf den Wachtürmen, Fahrzeuge im Technikpark, Raketenträger an der Nordmauer. Du kannst als Eindringling Fotoziele suchen oder selbst Wache schieben.
 
 ## Steuerung
-- **W A S D / Pfeiltasten:** Gehen (`Umschalt` rennen / laut, `C` ducken / leise, `Leertaste` springen)
-- **Maus:** Umsehen
-- **Q / Rechte Maustaste:** Kamera heben (Linksklick / `Enter` zum Auslösen)
-- **E:** Untersuchen, aufheben, Brechstange ansetzen, Dielen anheben, Regale verschieben, Arbeiter überwältigen / Eindringlinge stellen
-- **F:** Taschenlampe an/aus
-- **B:** Fernglas benutzen
-- **N:** Tarnnetz überwerfen / abnehmen
-- **G:** Stein werfen
-- **Tab / M:** Fotoalbum (`Tab`) und Karte (`M`) öffnen
+
+| Taste | Funktion |
+|---|---|
+| W A S D | gehen |
+| Maus | umsehen |
+| Umschalt | rennen |
+| Leertaste | springen |
+| C | ducken |
+| L | hinlegen |
+| E | benutzen, aufheben, Tür öffnen |
+| Q / rechte Maustaste | Kamera |
+| linke Maustaste | Foto machen |
+| F | Taschenlampe |
+| B | Fernglas |
+| N | Tarnnetz |
+| G | Stein werfen (ablenken) |
+| K | Kompass |
+| Y / X | um die Ecke neigen |
+| M | Karte |
+| Tab | Album mit Fotos und Fundstücken |
+
+Der Spielstand wird im Browser gespeichert.
+
+## Quellen
+
+- Luftbilder: GeoSN, Landesamt für Geobasisinformation Sachsen (1995 und 2000–2004)
+- Historische Fotos: Wolfgang Schmidt, Thomas Petzold (Wikimedia Commons, CC BY / CC BY-SA), Forum 11td.ru, Sächsische Zeitung, sperrgebiet.eu
+- Die einzelnen Bildnachweise stehen im Spiel beim jeweiligen Foto und im Abspann.
+
+## Technik
+
+Gebaut mit [three.js](https://threejs.org). Alle Fotos und Luftbilder sind in die HTML-Datei eingebettet, deshalb funktioniert das Spiel auch offline und direkt über GitHub Pages.
